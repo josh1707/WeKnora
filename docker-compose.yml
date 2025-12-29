@@ -13,16 +13,16 @@ services:
     restart: unless-stopped
 
   app:
-    image: wechatopenai/weknora-app:latest
+    image: wechatopenai/weknora-python-app:latest
     build:
       context: .
-      dockerfile: docker/Dockerfile.app
+      dockerfile: docker/Dockerfile.python-app
     container_name: WeKnora-app
     ports:
       - "${APP_PORT:-8080}:8080"
     volumes:
       - data-files:/data/files
-      - ./config/config.yaml:/app/config/config.yaml
+      # - ./config/config.yaml:/app/config/config.yaml # Config is now via env vars or .env
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 30s
